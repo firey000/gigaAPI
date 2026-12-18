@@ -1,0 +1,26 @@
+╭─ Order By ──────────────────────────╮
+│ Order By: records_cnt DESC          │
+│ ~26 rows                            │
+╰──────────────────┬──────────────────╯
+╭─ Hash Group By ──┴──────────────────╮
+│ Groups: #0                          │
+│ Aggregates: count_star()            │
+│ ~26 rows                            │
+╰──────────────────┬──────────────────╯
+╭─ Projection ─────┴──────────────────╮
+│ Projections: name                   │
+│ ~50,000 rows                        │
+╰──────────────────┬──────────────────╯
+╭─ Spatial Join ───┴──────────────────╮
+│ Join Type: INNER                    │
+│ Conditions: ST_Within(geom, geom)   │
+│ ~50,000 rows                        │
+╰──────────────────┬──────────────────╯
+                   ├────────────────────────────────────────╮
+╭─ Rtree Index Scan ──────────────────╮  ╭─ Seq Scan ───────┴─────────────────╮
+│ Table: record                       │  │ Table: wh40k_geo.main.municipality │
+│ Index: idx_record_geom              │  │ Type: Sequential Scan              │
+│ Bounds: deferred (from join filter) │  │ Projections: geom, name            │
+│ Projections: geom                   │  │ ~26 rows                           │
+│ ~50,000 rows                        │  ╰────────────────────────────────────╯
+╰─────────────────────────────────────╯

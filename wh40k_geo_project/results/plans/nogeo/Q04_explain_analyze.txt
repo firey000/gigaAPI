@@ -1,0 +1,31 @@
+╭─ Summary ───────────╮
+│ Total Time: 0.0108s │
+│ Data Read:   1.0 MB │
+╰─────────────────────╯
+╭─ Top N ────────────────────────╮
+│ Top: 20                        │
+│ Order By: dist_m ASC           │
+│ 20 rows                    0µs │
+╰────────────────┬───────────────╯
+╭─ Projection ───┴───────────────╮
+│ Projections: id, name,         │
+│              name_ru, dist_m   │
+│ 640 rows                   0µs │
+╰────────────────┬───────────────╯
+╭─ Hash Join ────┴───────────────╮
+│ Join Type: INNER               │
+│ Conditions: id = record_id     │
+│ 640 rows                   0µs │
+╰────────────────┰┰──────────────╯
+                 ┃┠──────────────────────────────────────╮
+╭─ Table Scan ───┚┖──────────────╮  ╭─ Table Scan ───────┴───────────────────╮
+│ Table: wh40k_nogeo.main.record │  │ Table: wh40k_nogeo.main.record_faction │
+│ Type: Sequential Scan          │  │ Type: Sequential Scan                  │
+│ Projections: id, name,         │  │ Projections: record_id                 │
+│              name_ru, lat, lon │  │ Filters: faction_id = 1                │
+│ Filters: type_id = 4           │  │ Row Groups Scanned: 1 / 1              │
+│ Dynamic Filters:               │  │ 2,067 rows                         0µs │
+│ optional: id IN PRF(record_id) │  ╰────────────────────────────────────────╯
+│ Row Groups Scanned: 1 / 1      │
+│ 14,934 rows                0µs │
+╰────────────────────────────────╯

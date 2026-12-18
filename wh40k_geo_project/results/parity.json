@@ -1,0 +1,67 @@
+{
+  "Q01": {
+    "geo_rows": 6150,
+    "nogeo_rows": 6150,
+    "match": true
+  },
+  "Q01_10km": {
+    "geo_rows": 2932,
+    "nogeo_rows": 2932,
+    "match": true
+  },
+  "Q01_100km": {
+    "geo_rows": 16326,
+    "nogeo_rows": 16326,
+    "match": true
+  },
+  "Q02": {
+    "geo_rows": 10,
+    "nogeo_rows": 10,
+    "match": true
+  },
+  "Q02_100": {
+    "geo_rows": 100,
+    "nogeo_rows": 100,
+    "match": true
+  },
+  "Q03": {
+    "geo_rows": 3936,
+    "nogeo_rows": 3936,
+    "match": true
+  },
+  "Q04": {
+    "geo_rows": 20,
+    "nogeo_rows": 20,
+    "match": true
+  },
+  "Q05": {
+    "geo_rows": 96,
+    "nogeo_rows": 96,
+    "match": true
+  },
+  "Q06": {
+    "geo_rows": 50000,
+    "nogeo_rows": 50000,
+    "match": true
+  },
+  "Q07": {
+    "geo_rows": 10,
+    "nogeo_rows": 10,
+    "match": true
+  },
+  "Q08": {
+    "geo_rows": 10,
+    "nogeo_rows": 10,
+    "match": true
+  },
+  "Q09": {
+    "geo_rows": 26,
+    "nogeo_rows": 26,
+    "match": true
+  },
+  "Q10": {
+    "geo_rows": 20,
+    "nogeo_rows": 20,
+    "match": true
+  }
+}

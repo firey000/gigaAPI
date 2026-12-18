@@ -1,0 +1,26 @@
+╭─ Top N ────────────────────────╮
+│ Top: 10                        │
+│ Order By: records_cnt DESC     │
+│ ~10 rows                       │
+╰────────────────┬───────────────╯
+╭─ Hash Group By ┴───────────────╮
+│ Groups: #0                     │
+│ Aggregates: count_star()       │
+│ ~26 rows                       │
+╰────────────────┬───────────────╯
+╭─ Projection ───┴───────────────╮
+│ Projections: name              │
+│ ~50,000 rows                   │
+╰────────────────┬───────────────╯
+╭─ Hash Join ────┴───────────────╮
+│ Join Type: INNER               │
+│ Conditions: place_id = id      │
+│ ~50,000 rows                   │
+╰────────────────┬───────────────╯
+                 ├──────────────────────────────────╮
+╭─ Seq Scan ─────┴───────────────╮  ╭─ Seq Scan ────┴───────────────╮
+│ Table: wh40k_nogeo.main.record │  │ Table: wh40k_nogeo.main.place │
+│ Type: Sequential Scan          │  │ Type: Sequential Scan         │
+│ Projections: place_id          │  │ Projections: id, name         │
+│ ~50,000 rows                   │  │ ~26 rows                      │
+╰────────────────────────────────╯  ╰───────────────────────────────╯

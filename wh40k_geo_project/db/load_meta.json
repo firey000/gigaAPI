@@ -1,0 +1,100 @@
+{
+  "geo": {
+    "variant": "geo",
+    "db_file": "db/wh40k_geo.duckdb",
+    "load_time_s": 2.2,
+    "load_time_per_table_ms": {
+      "record_type": 5.3,
+      "place": 127.4,
+      "faction": 16.4,
+      "race": 5.1,
+      "rank": 4.8,
+      "equipment": 5.7,
+      "image": 184.0,
+      "record": 1044.5,
+      "record_faction": 250.6,
+      "record_equipment": 422.4,
+      "municipality": 10.2
+    },
+    "index_build_time_s": 0.53,
+    "analyze_time_s": 0.0,
+    "size_bytes": 42217472,
+    "size_mb": 40.26,
+    "row_counts": {
+      "record_type": 8,
+      "place": 26,
+      "faction": 96,
+      "race": 33,
+      "rank": 152,
+      "equipment": 258,
+      "image": 50000,
+      "record": 50000,
+      "record_faction": 57578,
+      "record_equipment": 124338,
+      "municipality": 26
+    },
+    "fk_validation_errors": {
+      "record.type_id": 0,
+      "record.place_id": 0,
+      "record.faction_id": 0,
+      "record.race_id": 0,
+      "record.rank_id": 0,
+      "record.image_id": 0,
+      "record_faction.record_id": 0,
+      "record_faction.faction_id": 0,
+      "record_equipment.record_id": 0,
+      "record_equipment.equipment_id": 0,
+      "faction.parent_id": 0,
+      "coords_outside_bounds": 0
+    }
+  },
+  "nogeo": {
+    "variant": "nogeo",
+    "db_file": "db/wh40k_nogeo.duckdb",
+    "load_time_s": 2.04,
+    "load_time_per_table_ms": {
+      "record_type": 5.8,
+      "place": 6.5,
+      "faction": 12.7,
+      "race": 4.9,
+      "rank": 4.4,
+      "equipment": 6.7,
+      "image": 192.3,
+      "record": 1180.3,
+      "record_faction": 287.5,
+      "record_equipment": 298.8,
+      "municipality": 6.8
+    },
+    "index_build_time_s": 1.24,
+    "analyze_time_s": 0.0,
+    "size_bytes": 44838912,
+    "size_mb": 42.76,
+    "row_counts": {
+      "record_type": 8,
+      "place": 26,
+      "faction": 96,
+      "race": 33,
+      "rank": 152,
+      "equipment": 258,
+      "image": 50000,
+      "record": 50000,
+      "record_faction": 57578,
+      "record_equipment": 124338,
+      "municipality": 26
+    },
+    "fk_validation_errors": {
+      "record.type_id": 0,
+      "record.place_id": 0,
+      "record.faction_id": 0,
+      "record.race_id": 0,
+      "record.rank_id": 0,
+      "record.image_id": 0,
+      "record_faction.record_id": 0,
+      "record_faction.faction_id": 0,
+      "record_equipment.record_id": 0,
+      "record_equipment.equipment_id": 0,
+      "faction.parent_id": 0,
+      "coords_outside_bounds": 0
+    }
+  }
+}

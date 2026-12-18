@@ -1,0 +1,29 @@
+╭─ Order By ─────────────────────╮
+│ Order By: records_cnt DESC     │
+│ ~26 rows                       │
+╰────────────────┬───────────────╯
+╭─ Hash Group By ┴───────────────╮
+│ Groups: #0                     │
+│ Aggregates: count_star()       │
+│ ~26 rows                       │
+╰────────────────┬───────────────╯
+╭─ Projection ───┴───────────────╮
+│ Projections: name              │
+│ ~325,006 rows                  │
+╰────────────────┬───────────────╯
+╭─ Piecewise Merge Join ─────────╮
+│ Join Type: INNER               │
+│ Conditions: lon <= lon_max,    │
+│             lat >= lat_min,    │
+│             lon >= lon_min,    │
+│             lat <= lat_max     │
+│ ~325,006 rows                  │
+╰────────────────┬───────────────╯
+                 ├──────────────────────────────────────╮
+╭─ Seq Scan ─────┴───────────────╮  ╭─ Seq Scan ────────┴──────────────────╮
+│ Table: wh40k_nogeo.main.record │  │ Table: wh40k_nogeo.main.municipality │
+│ Type: Sequential Scan          │  │ Type: Sequential Scan                │
+│ Projections: lat, lon          │  │ Projections: lat_min, lat_max,       │
+│ ~50,000 rows                   │  │              lon_min, lon_max, name  │
+╰────────────────────────────────╯  │ ~26 rows                             │
+                                    ╰──────────────────────────────────────╯

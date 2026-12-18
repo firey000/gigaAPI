@@ -1,0 +1,90 @@
+╭─ Summary ───────────╮
+│ Total Time: 0.0517s │
+│ Data Read: 786.4 kB │
+╰─────────────────────╯
+╭─ Projection ──────────────────╮
+│ Projections: record_id,       │
+│              place_id,        │
+│              place_name,      │
+│              dist_m           │
+│ 50,000 rows               0µs │
+╰───────────────┬───────────────╯
+╭─ CTE ─────────┴───────────────╮
+│ CTE Name: __duckdb_delim_18   │
+│ Table Index: 18               │
+│ Execution Mode: HYBRID_FANOUT │
+│ Fanout Mode: DIRECT           │
+│ Consumers: 1                  │
+│ Direct Consumers: 1           │
+│ Buffered Consumers: 0         │
+│ Chunk Storage: NONE           │
+│ Order Mode: BATCH_INDEX       │
+│ Materialized Consumers: 1     │
+│ 0 rows                    0µs │
+╰───────────────┬───────────────╯
+                ├────────────────────────────────────────╮
+╭─ Table Scan ──┴───────────────╮  ╭─ Projection ────────┴────────────────────╮
+│ Table: wh40k_geo.main.record  │  │ Projections: #3, #4, #0, #1, #2          │
+│ Type: Sequential Scan         │  │ 50,000 rows                          0µs │
+│ Projections: geom, id         │  ╰─────────────────────┬────────────────────╯
+│ Row Groups Scanned: 1 / 1     │  ╭─ Hash Join ─────────┴────────────────────╮
+│ 50,000 rows               0µs │  │ Join Type: INNER                         │
+╰───────────────────────────────╯  │ Conditions:                              │
+                                   │ geom IS NOT DISTINCT FROM geom           │
+                                   │ 50,000 rows                       10.0ms │
+                                   ╰─────────────────────┬────────────────────╯
+                                                         ├─────────────────────────────────╮
+                                   ╭─ Projection ────────┴────────────────────╮  ╭─ CTE Scan ────────╮
+                                   │ Projections: #1, #2, #3, #0              │  │ CTE Index: 18     │
+                                   │ 49,921 rows                          0µs │  │ 50,000 rows   0µs │
+                                   ╰─────────────────────┬────────────────────╯  ╰───────────────────╯
+                                   ╭─ Projection ────────┴────────────────────╮
+                                   │ Projections: #0, #[2.0], #[2.1], #[2.2]  │
+                                   │ 49,921 rows                          0µs │
+                                   ╰─────────────────────┬────────────────────╯
+                                   ╭─ Hash Group By ─────┴────────────────────╮
+                                   │ Groups: #0                               │
+                                   │ Aggregates: arg_min_nulls_last(#1, #2)   │
+                                   │ 49,921 rows                       90.0ms │
+                                   ╰─────────────────────┒┎───────────────────╯
+                                   ╭─ Projection ────────┚┖───────────────────╮
+                                   │ Projections:                             │
+                                   │ geom,                                    │
+                                   │ struct_pack(#[2.0], #[2.1], #[2.2]), #3  │
+                                   │ 1,297,946 rows                       0µs │
+                                   ╰─────────────────────┒┎───────────────────╯
+                                   ╭─ Projection ────────┚┖───────────────────╮
+                                   │ Projections: id, name, geom,             │
+                                   │              ST_Distance(geom, geom),    │
+                                   │              geom                        │
+                                   │ 1,297,946 rows                    50.0ms │
+                                   ╰─────────────────────┒┎───────────────────╯
+                                   ╭─ Cross Product ─────┚┖───────────────────╮
+                                   │ 1,297,946 rows                    10.0ms │
+                                   ╰─────────────────────┬────────────────────╯
+                                                         ├──────────────────────────────────────╮
+                                   ╭─ Projection ────────┴────────────────────╮  ╭─ Table Scan ─┴──────────────╮
+                                   │ Projections:                             │  │ Table: wh40k_geo.main.place │
+                                   │ __internal_decompress_geometry_point(#0) │  │ Type: Sequential Scan       │
+                                   │ 49,921 rows                          0µs │  │ Projections: id, name, geom │
+                                   ╰─────────────────────┬────────────────────╯  │ Row Groups Scanned: 1 / 1   │
+                                   ╭─ Hash Group By ─────┴────────────────────╮  │ 26 rows                 0µs │
+                                   │ Groups: #0                               │  ╰─────────────────────────────╯
+                                   │ 49,921 rows                       10.0ms │
+                                   ╰─────────────────────┬────────────────────╯
+                                   ╭─ Projection ────────┴────────────────────╮
+                                   │ Projections: #[0.0]                      │
+                                   │ 50,000 rows                          0µs │
+                                   ╰─────────────────────┬────────────────────╯
+                                   ╭─ Projection ────────┴────────────────────╮
+                                   │ Projections:                             │
+                                   │ __internal_compress_geometry_point(#0),  │
+                                   │ #1                                       │
+                                   │ 50,000 rows                          0µs │
+                                   ╰─────────────────────┬────────────────────╯
+                                   ╭─ CTE Scan ──────────┴────────────────────╮
+                                   │ CTE Index: 18                            │
+                                   │ CTE Mode: DIRECT                         │
+                                   │ Consumer: 0                              │
+                                   │ 50,000 rows                          0µs │
+                                   ╰──────────────────────────────────────────╯

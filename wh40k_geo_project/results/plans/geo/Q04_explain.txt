@@ -1,0 +1,24 @@
+╭─ Top N ──────────────────────╮
+│ Top: 20                      │
+│ Order By: dist_m ASC         │
+│ ~20 rows                     │
+╰───────────────┬──────────────╯
+╭─ Projection ──┴──────────────╮
+│ Projections: id, name,       │
+│              name_ru, dist_m │
+│ ~83 rows                     │
+╰───────────────┬──────────────╯
+╭─ Hash Join ───┴──────────────╮
+│ Join Type: INNER             │
+│ Conditions: id = record_id   │
+│ ~83 rows                     │
+╰───────────────┬──────────────╯
+                ├─────────────────────────────────────╮
+╭─ Seq Scan ────┴──────────────╮  ╭─ Seq Scan ────────┴──────────────────╮
+│ Table: wh40k_geo.main.record │  │ Table: wh40k_geo.main.record_faction │
+│ Type: Sequential Scan        │  │ Type: Sequential Scan                │
+│ Projections: id, name,       │  │ Projections: record_id               │
+│              name_ru, geom   │  │ Filters: faction_id = 1              │
+│ Filters: type_id = 4         │  │ ~600 rows                            │
+│ ~5,556 rows                  │  ╰──────────────────────────────────────╯
+╰──────────────────────────────╯

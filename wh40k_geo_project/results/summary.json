@@ -1,0 +1,462 @@
+{
+  "Q01|geo": {
+    "query_id": "Q01",
+    "variant": "geo",
+    "rows": 6150,
+    "cold_ms": 15.747,
+    "min_ms": 12.062,
+    "median_ms": 13.59,
+    "max_ms": 15.759,
+    "indexes_used": "",
+    "plan_file": "results/plans/geo/Q01_explain.txt",
+    "analyze_file": "results/plans/geo/Q01_explain_analyze.txt",
+    "params": {
+      "lon": 50.8364,
+      "lat": 61.6688,
+      "radius_m": 50000.0,
+      "radius_deg": 1.061488685335322
+    }
+  },
+  "Q01|nogeo": {
+    "query_id": "Q01",
+    "variant": "nogeo",
+    "rows": 6150,
+    "cold_ms": 9.837,
+    "min_ms": 8.52,
+    "median_ms": 9.209,
+    "max_ms": 9.39,
+    "indexes_used": "",
+    "plan_file": "results/plans/nogeo/Q01_explain.txt",
+    "analyze_file": "results/plans/nogeo/Q01_explain_analyze.txt",
+    "params": {
+      "lon": 50.8364,
+      "lat": 61.6688,
+      "radius_m": 50000.0,
+      "xmin": 49.874857666999006,
+      "ymin": 61.21913949368227,
+      "xmax": 51.79794233300099,
+      "ymax": 62.118460506317724
+    }
+  },
+  "Q01_10km|geo": {
+    "query_id": "Q01_10km",
+    "variant": "geo",
+    "rows": 2932,
+    "cold_ms": 180.98,
+    "min_ms": 181.238,
+    "median_ms": 186.666,
+    "max_ms": 197.186,
+    "indexes_used": "idx_record_geom",
+    "plan_file": "results/plans/geo/Q01_10km_explain.txt",
+    "analyze_file": "results/plans/geo/Q01_10km_explain_analyze.txt",
+    "params": {
+      "lon": 50.8364,
+      "lat": 61.6688,
+      "radius_m": 10000.0,
+      "radius_deg": 0.21026023666702454
+    }
+  },
+  "Q01_10km|nogeo": {
+    "query_id": "Q01_10km",
+    "variant": "nogeo",
+    "rows": 2932,
+    "cold_ms": 7.236,
+    "min_ms": 6.121,
+    "median_ms": 6.374,
+    "max_ms": 6.91,
+    "indexes_used": "",
+    "plan_file": "results/plans/nogeo/Q01_10km_explain.txt",
+    "analyze_file": "results/plans/nogeo/Q01_10km_explain_analyze.txt",
+    "params": {
+      "lon": 50.8364,
+      "lat": 61.6688,
+      "radius_m": 10000.0,
+      "xmin": 50.64634320773622,
+      "ymin": 61.578867898736455,
+      "xmax": 51.02645679226377,
+      "ymax": 61.75873210126354
+    }
+  },
+  "Q01_100km|geo": {
+    "query_id": "Q01_100km",
+    "variant": "geo",
+    "rows": 16326,
+    "cold_ms": 23.374,
+    "min_ms": 22.497,
+    "median_ms": 22.864,
+    "max_ms": 23.545,
+    "indexes_used": "",
+    "plan_file": "results/plans/geo/Q01_100km_explain.txt",
+    "analyze_file": "results/plans/geo/Q01_100km_explain_analyze.txt",
+    "params": {
+      "lon": 50.8364,
+      "lat": 61.6688,
+      "radius_m": 100000.0,
+      "radius_deg": 2.149297563733266
+    }
+  },
+  "Q01_100km|nogeo": {
+    "query_id": "Q01_100km",
+    "variant": "nogeo",
+    "rows": 16326,
+    "cold_ms": 20.875,
+    "min_ms": 18.403,
+    "median_ms": 18.768,
+    "max_ms": 19.254,
+    "indexes_used": "",
+    "plan_file": "results/plans/nogeo/Q01_100km_explain.txt",
+    "analyze_file": "results/plans/nogeo/Q01_100km_explain_analyze.txt",
+    "params": {
+      "lon": 50.8364,
+      "lat": 61.6688,
+      "radius_m": 100000.0,
+      "xmin": 48.88429812414872,
+      "ymin": 60.769478987364536,
+      "xmax": 52.788501875851274,
+      "ymax": 62.56812101263546
+    }
+  },
+  "Q02|geo": {
+    "query_id": "Q02",
+    "variant": "geo",
+    "rows": 10,
+    "cold_ms": 9.384,
+    "min_ms": 8.231,
+    "median_ms": 8.684,
+    "max_ms": 11.077,
+    "indexes_used": "",
+    "plan_file": "results/plans/geo/Q02_explain.txt",
+    "analyze_file": "results/plans/geo/Q02_explain_analyze.txt",
+    "params": {
+      "lon": 50.8364,
+      "lat": 61.6688,
+      "k": 10
+    }
+  },
+  "Q02|nogeo": {
+    "query_id": "Q02",
+    "variant": "nogeo",
+    "rows": 10,
+    "cold_ms": 6.663,
+    "min_ms": 5.656,
+    "median_ms": 6.125,
+    "max_ms": 6.516,
+    "indexes_used": "",
+    "plan_file": "results/plans/nogeo/Q02_explain.txt",
+    "analyze_file": "results/plans/nogeo/Q02_explain_analyze.txt",
+    "params": {
+      "lon": 50.8364,
+      "lat": 61.6688,
+      "k": 10
+    }
+  },
+  "Q02_100|geo": {
+    "query_id": "Q02_100",
+    "variant": "geo",
+    "rows": 100,
+    "cold_ms": 10.22,
+    "min_ms": 9.682,
+    "median_ms": 9.795,
+    "max_ms": 10.528,
+    "indexes_used": "",
+    "plan_file": "results/plans/geo/Q02_100_explain.txt",
+    "analyze_file": "results/plans/geo/Q02_100_explain_analyze.txt",
+    "params": {
+      "lon": 50.8364,
+      "lat": 61.6688,
+      "k": 100
+    }
+  },
+  "Q02_100|nogeo": {
+    "query_id": "Q02_100",
+    "variant": "nogeo",
+    "rows": 100,
+    "cold_ms": 8.116,
+    "min_ms": 7.629,
+    "median_ms": 8.107,
+    "max_ms": 8.528,
+    "indexes_used": "",
+    "plan_file": "results/plans/nogeo/Q02_100_explain.txt",
+    "analyze_file": "results/plans/nogeo/Q02_100_explain_analyze.txt",
+    "params": {
+      "lon": 50.8364,
+      "lat": 61.6688,
+      "k": 100
+    }
+  },
+  "Q03|geo": {
+    "query_id": "Q03",
+    "variant": "geo",
+    "rows": 3936,
+    "cold_ms": 207.606,
+    "min_ms": 201.092,
+    "median_ms": 203.412,
+    "max_ms": 222.13,
+    "indexes_used": "idx_record_geom",
+    "plan_file": "results/plans/geo/Q03_explain.txt",
+    "analyze_file": "results/plans/geo/Q03_explain_analyze.txt",
+    "params": {
+      "xmin": 50.5,
+      "ymin": 61.4,
+      "xmax": 51.0,
+      "ymax": 61.9
+    }
+  },
+  "Q03|nogeo": {
+    "query_id": "Q03",
+    "variant": "nogeo",
+    "rows": 3936,
+    "cold_ms": 5.529,
+    "min_ms": 4.619,
+    "median_ms": 4.799,
+    "max_ms": 4.885,
+    "indexes_used": "",
+    "plan_file": "results/plans/nogeo/Q03_explain.txt",
+    "analyze_file": "results/plans/nogeo/Q03_explain_analyze.txt",
+    "params": {
+      "xmin": 50.5,
+      "ymin": 61.4,
+      "xmax": 51.0,
+      "ymax": 61.9
+    }
+  },
+  "Q04|geo": {
+    "query_id": "Q04",
+    "variant": "geo",
+    "rows": 20,
+    "cold_ms": 8.878,
+    "min_ms": 7.43,
+    "median_ms": 8.043,
+    "max_ms": 8.504,
+    "indexes_used": "",
+    "plan_file": "results/plans/geo/Q04_explain.txt",
+    "analyze_file": "results/plans/geo/Q04_explain_analyze.txt",
+    "params": {
+      "lon": 50.8364,
+      "lat": 61.6688,
+      "k": 20,
+      "faction_id": 1,
+      "type_id": 4
+    }
+  },
+  "Q04|nogeo": {
+    "query_id": "Q04",
+    "variant": "nogeo",
+    "rows": 20,
+    "cold_ms": 8.337,
+    "min_ms": 8.391,
+    "median_ms": 8.644,
+    "max_ms": 9.297,
+    "indexes_used": "",
+    "plan_file": "results/plans/nogeo/Q04_explain.txt",
+    "analyze_file": "results/plans/nogeo/Q04_explain_analyze.txt",
+    "params": {
+      "lon": 50.8364,
+      "lat": 61.6688,
+      "k": 20,
+      "faction_id": 1,
+      "type_id": 4
+    }
+  },
+  "Q05|geo": {
+    "query_id": "Q05",
+    "variant": "geo",
+    "rows": 96,
+    "cold_ms": 11.597,
+    "min_ms": 10.476,
+    "median_ms": 11.8,
+    "max_ms": 14.651,
+    "indexes_used": "",
+    "plan_file": "results/plans/geo/Q05_explain.txt",
+    "analyze_file": "results/plans/geo/Q05_explain_analyze.txt",
+    "params": {
+      "lon": 50.8364,
+      "lat": 61.6688,
+      "radius_m": 50000.0,
+      "radius_deg": 1.061488685335322
+    }
+  },
+  "Q05|nogeo": {
+    "query_id": "Q05",
+    "variant": "nogeo",
+    "rows": 96,
+    "cold_ms": 7.713,
+    "min_ms": 7.353,
+    "median_ms": 7.516,
+    "max_ms": 7.894,
+    "indexes_used": "",
+    "plan_file": "results/plans/nogeo/Q05_explain.txt",
+    "analyze_file": "results/plans/nogeo/Q05_explain_analyze.txt",
+    "params": {
+      "lon": 50.8364,
+      "lat": 61.6688,
+      "radius_m": 50000.0,
+      "xmin": 49.874857666999006,
+      "ymin": 61.21913949368227,
+      "xmax": 51.79794233300099,
+      "ymax": 62.118460506317724
+    }
+  },
+  "Q06|geo": {
+    "query_id": "Q06",
+    "variant": "geo",
+    "rows": 50000,
+    "cold_ms": 59.974,
+    "min_ms": 53.949,
+    "median_ms": 56.302,
+    "max_ms": 71.813,
+    "indexes_used": "",
+    "plan_file": "results/plans/geo/Q06_explain.txt",
+    "analyze_file": "results/plans/geo/Q06_explain_analyze.txt",
+    "params": {}
+  },
+  "Q06|nogeo": {
+    "query_id": "Q06",
+    "variant": "nogeo",
+    "rows": 50000,
+    "cold_ms": 63.634,
+    "min_ms": 52.109,
+    "median_ms": 64.758,
+    "max_ms": 66.979,
+    "indexes_used": "",
+    "plan_file": "results/plans/nogeo/Q06_explain.txt",
+    "analyze_file": "results/plans/nogeo/Q06_explain_analyze.txt",
+    "params": {}
+  },
+  "Q07|geo": {
+    "query_id": "Q07",
+    "variant": "geo",
+    "rows": 10,
+    "cold_ms": 6.095,
+    "min_ms": 3.877,
+    "median_ms": 4.301,
+    "max_ms": 4.355,
+    "indexes_used": "",
+    "plan_file": "results/plans/geo/Q07_explain.txt",
+    "analyze_file": "results/plans/geo/Q07_explain_analyze.txt",
+    "params": {
+      "step": 0.5,
+      "top_n": 10
+    }
+  },
+  "Q07|nogeo": {
+    "query_id": "Q07",
+    "variant": "nogeo",
+    "rows": 10,
+    "cold_ms": 2.354,
+    "min_ms": 1.792,
+    "median_ms": 1.936,
+    "max_ms": 2.124,
+    "indexes_used": "",
+    "plan_file": "results/plans/nogeo/Q07_explain.txt",
+    "analyze_file": "results/plans/nogeo/Q07_explain_analyze.txt",
+    "params": {
+      "step": 0.5,
+      "top_n": 10
+    }
+  },
+  "Q08|geo": {
+    "query_id": "Q08",
+    "variant": "geo",
+    "rows": 10,
+    "cold_ms": 2.424,
+    "min_ms": 1.829,
+    "median_ms": 1.948,
+    "max_ms": 2.421,
+    "indexes_used": "",
+    "plan_file": "results/plans/geo/Q08_explain.txt",
+    "analyze_file": "results/plans/geo/Q08_explain_analyze.txt",
+    "params": {
+      "top_n": 10
+    }
+  },
+  "Q08|nogeo": {
+    "query_id": "Q08",
+    "variant": "nogeo",
+    "rows": 10,
+    "cold_ms": 2.625,
+    "min_ms": 1.899,
+    "median_ms": 1.98,
+    "max_ms": 2.366,
+    "indexes_used": "",
+    "plan_file": "results/plans/nogeo/Q08_explain.txt",
+    "analyze_file": "results/plans/nogeo/Q08_explain_analyze.txt",
+    "params": {
+      "top_n": 10
+    }
+  },
+  "Q09|geo": {
+    "query_id": "Q09",
+    "variant": "geo",
+    "rows": 26,
+    "cold_ms": 51.524,
+    "min_ms": 47.825,
+    "median_ms": 49.78,
+    "max_ms": 53.675,
+    "indexes_used": "idx_record_geom",
+    "plan_file": "results/plans/geo/Q09_explain.txt",
+    "analyze_file": "results/plans/geo/Q09_explain_analyze.txt",
+    "params": {}
+  },
+  "Q09|nogeo": {
+    "query_id": "Q09",
+    "variant": "nogeo",
+    "rows": 26,
+    "cold_ms": 15.511,
+    "min_ms": 14.195,
+    "median_ms": 16.144,
+    "max_ms": 17.497,
+    "indexes_used": "",
+    "plan_file": "results/plans/nogeo/Q09_explain.txt",
+    "analyze_file": "results/plans/nogeo/Q09_explain_analyze.txt",
+    "params": {}
+  },
+  "Q10|geo": {
+    "query_id": "Q10",
+    "variant": "geo",
+    "rows": 20,
+    "cold_ms": 10.561,
+    "min_ms": 9.635,
+    "median_ms": 9.753,
+    "max_ms": 10.34,
+    "indexes_used": "",
+    "plan_file": "results/plans/geo/Q10_explain.txt",
+    "analyze_file": "results/plans/geo/Q10_explain_analyze.txt",
+    "params": {
+      "lon": 50.8364,
+      "lat": 61.6688,
+      "radius_m": 50000.0,
+      "xmin": 49.874857666999006,
+      "ymin": 61.21913949368227,
+      "xmax": 51.79794233300099,
+      "ymax": 62.118460506317724,
+      "faction_id": 1,
+      "type_id": 4,
+      "limit_n": 20
+    }
+  },
+  "Q10|nogeo": {
+    "query_id": "Q10",
+    "variant": "nogeo",
+    "rows": 20,
+    "cold_ms": 8.79,
+    "min_ms": 7.464,
+    "median_ms": 7.926,
+    "max_ms": 8.509,
+    "indexes_used": "",
+    "plan_file": "results/plans/nogeo/Q10_explain.txt",
+    "analyze_file": "results/plans/nogeo/Q10_explain_analyze.txt",
+    "params": {
+      "lon": 50.8364,
+      "lat": 61.6688,
+      "radius_m": 50000.0,
+      "xmin": 49.874857666999006,
+      "ymin": 61.21913949368227,
+      "xmax": 51.79794233300099,
+      "ymax": 62.118460506317724,
+      "faction_id": 1,
+      "type_id": 4,
+      "limit_n": 20
+    }
+  }
+}

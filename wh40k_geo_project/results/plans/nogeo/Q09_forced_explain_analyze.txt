@@ -1,0 +1,34 @@
+╭─ Summary ───────────╮
+│ Total Time: 0.0149s │
+│ Data Read: 262.1 kB │
+╰─────────────────────╯
+╭─ Order By ─────────────────────────────────────────────────╮
+│ Order By: records_cnt DESC                                 │
+│ 26 rows                                                0µs │
+╰──────────────────────────────┬─────────────────────────────╯
+╭─ Hash Group By ──────────────┴─────────────────────────────╮
+│ Groups: #0                                                 │
+│ Aggregates: count_star()                                   │
+│ 26 rows                                                0µs │
+╰──────────────────────────────┒┎────────────────────────────╯
+╭─ Projection ─────────────────┚┖────────────────────────────╮
+│ Projections: name                                          │
+│ 75,825 rows                                            0µs │
+╰──────────────────────────────┒┎────────────────────────────╯
+╭─ Piecewise Merge Join ───────┚┖────────────────────────────╮
+│ Join Type: INNER                                           │
+│ Conditions: lon <= lon_max, lat >= lat_min,                │
+│             lon >= lon_min, lat <= lat_max                 │
+│ 75,825 rows                                         10.0ms │
+╰──────────────────────────────┬─────────────────────────────╯
+                               ┟────────────────────────────────────────────────────╮
+╭─ Table Scan ─────────────────┸─────────────────────────────╮  ╭─ Table Scan ──────┴──────────────────╮
+│ Table: wh40k_nogeo.main.record                             │  │ Table: wh40k_nogeo.main.municipality │
+│ Type: Sequential Scan                                      │  │ Type: Sequential Scan                │
+│ Projections: lat, lon                                      │  │ Projections: lat_min, lat_max,       │
+│ Dynamic Filters:                                           │  │              lon_min, lon_max, name  │
+│ optional: (lat >= 59.5835) AND optional: (lat <= 67.5222), │  │ Row Groups Scanned: 1 / 1            │
+│ optional: (lon >= 47.94) AND optional: (lon <= 64.0477)    │  │ 26 rows                          0µs │
+│ Row Groups Scanned: 1 / 1                                  │  ╰──────────────────────────────────────╯
+│ 50,000 rows                                            0µs │
+╰────────────────────────────────────────────────────────────╯

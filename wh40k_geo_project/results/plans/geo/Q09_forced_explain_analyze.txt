@@ -1,0 +1,29 @@
+╭─ Summary ───────────╮
+│ Total Time: 0.0528s │
+╰─────────────────────╯
+╭─ Order By ──────────────────────────╮
+│ Order By: records_cnt DESC          │
+│ 26 rows                         0µs │
+╰──────────────────┬──────────────────╯
+╭─ Hash Group By ──┴──────────────────╮
+│ Groups: #0                          │
+│ Aggregates: count_star()            │
+│ 26 rows                         0µs │
+╰──────────────────┒┎─────────────────╯
+╭─ Projection ─────┚┖─────────────────╮
+│ Projections: name                   │
+│ 50,000 rows                     0µs │
+╰──────────────────┒┎─────────────────╯
+╭─ Extension ──────┚┖─────────────────╮
+│ Join Type: INNER                    │
+│ Conditions: ST_Within(geom, geom)   │
+│ 50,000 rows                  50.0ms │
+╰──────────────────┰┰─────────────────╯
+                   ┃┠───────────────────────────────────────╮
+╭─ Table Scan ─────┚┖─────────────────╮  ╭─ Table Scan ─────┴─────────────────╮
+│ Table: record                       │  │ Table: wh40k_geo.main.municipality │
+│ Index: idx_record_geom              │  │ Type: Sequential Scan              │
+│ Bounds: deferred (from join filter) │  │ Projections: geom, name            │
+│ Projections: geom                   │  │ Row Groups Scanned: 1 / 1          │
+│ 50,000 rows                     0µs │  │ 26 rows                        0µs │
+╰─────────────────────────────────────╯  ╰────────────────────────────────────╯

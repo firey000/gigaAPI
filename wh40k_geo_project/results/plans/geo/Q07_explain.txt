@@ -1,0 +1,21 @@
+╭─ Top N ──────────────────────╮
+│ Top: 10                      │
+│ Order By: records_cnt DESC   │
+│ ~10 rows                     │
+╰───────────────┬──────────────╯
+╭─ Hash Group By ──────────────╮
+│ Groups: #0, #1               │
+│ Aggregates: count_star()     │
+│ ~25,000 rows                 │
+╰───────────────┬──────────────╯
+╭─ Projection ──┴──────────────╮
+│ Projections: cell_lat,       │
+│              cell_lon        │
+│ ~50,000 rows                 │
+╰───────────────┬──────────────╯
+╭─ Seq Scan ────┴──────────────╮
+│ Table: wh40k_geo.main.record │
+│ Type: Sequential Scan        │
+│ Projections: geom            │
+│ ~50,000 rows                 │
+╰──────────────────────────────╯

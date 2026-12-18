@@ -1,0 +1,18 @@
+{
+  "_comment": "Единые параметры для всех запросов geo- и nogeo-вариантов. Центр — Сыктывкар (50.8364E, 61.6688N). Радиусы заданы в километрах; для geo-префильтра через ST_DWithin радиус переводится в градусы по долготе на широте точки: deg = km / (111.32 * cos(lat)).",
+  "lon": 50.8364,
+  "lat": 61.6688,
+  "radius_km": 50.0,
+  "radius_small_km": 10.0,
+  "radius_large_km": 100.0,
+  "knn_k_small": 10,
+  "knn_k_large": 100,
+  "bbox_geo": {"xmin": 50.5, "ymin": 61.4, "xmax": 51.0, "ymax": 61.9},
+  "bbox_small": {"xmin": 50.8, "ymin": 61.6, "xmax": 50.9, "ymax": 61.7},
+  "faction": "Империум",
+  "type_name": "персонаж",
+  "knn_filtered_k": 20,
+  "grid_step_deg": 0.5,
+  "top_n_places": 10,
+  "combo_limit": 20
+}

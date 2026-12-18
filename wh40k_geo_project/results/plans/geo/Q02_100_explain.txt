@@ -1,0 +1,17 @@
+╭─ Top N ──────────────────────╮
+│ Top: 100                     │
+│ Order By: dist_m ASC         │
+│ ~100 rows                    │
+╰───────────────┬──────────────╯
+╭─ Projection ──┴──────────────╮
+│ Projections: id, name,       │
+│              name_ru, dist_m │
+│ ~50,000 rows                 │
+╰───────────────┬──────────────╯
+╭─ Seq Scan ────┴──────────────╮
+│ Table: wh40k_geo.main.record │
+│ Type: Sequential Scan        │
+│ Projections: id, name,       │
+│              name_ru, geom   │
+│ ~50,000 rows                 │
+╰──────────────────────────────╯
